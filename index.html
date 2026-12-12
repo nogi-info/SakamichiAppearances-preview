@@ -1,0 +1,996 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>坂道出演情報 | SakamichiAppearances</title>
+<meta name="description" content="乃木坂46・櫻坂46・日向坂46の現役・OG全201人のYouTube出演動画を毎日収集して掲載。卒業したメンバーの活動も、現役と並べて追いかけられます。">
+<link rel="canonical" href="https://nogi-info.github.io/SakamichiAppearances/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="坂道出演情報">
+<meta property="og:title" content="坂道出演情報 | 乃木坂46・櫻坂46・日向坂46 現役&OGのYouTube出演まとめ">
+<meta property="og:description" content="乃木坂46・櫻坂46・日向坂46の現役・OG全201人のYouTube出演動画を毎日収集して掲載。卒業したメンバーの活動も、現役と並べて追いかけられます。">
+<meta property="og:url" content="https://nogi-info.github.io/SakamichiAppearances/">
+<meta property="og:locale" content="ja_JP">
+<meta name="twitter:card" content="summary">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;600;700&family=Noto+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet">
+<style>
+:root{
+  --surface:#fbf9f4; --surface-container-lowest:#ffffff; --surface-container-low:#f5f3ee;
+  --surface-container:#f0eee9; --surface-container-high:#eae8e3; --surface-container-highest:#e4e2dd;
+  --on-surface:#1b1c19; --on-surface-variant:#4b4451;
+  --primary:#460a7f; --primary-container:#5e2b97; --on-primary:#ffffff;
+  --primary-fixed:#eedbff; --primary-fixed-dim:#dab9ff; --on-primary-fixed:#2a0053;
+  --secondary:#6d538a; --secondary-container:#dfbffe; --outline:#7c7483; --outline-variant:#cdc3d3;
+  --g-nogizaka:#6d28a8; --g-sakura:#c2437b; --g-hinata:#2f7fc4;
+  --rowh:272px;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:var(--surface);color:var(--on-surface);font-family:"Noto Sans JP","Noto Sans",sans-serif;font-size:14px;line-height:1.5;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+.material-symbols-outlined{font-variation-settings:"FILL" 0,"wght" 400,"GRAD" 0,"opsz" 24;vertical-align:middle}
+.hidden{display:none !important}
+
+/* ---------- header ---------- */
+header.site{position:fixed;top:0;left:0;right:0;z-index:50;background:rgba(251,249,244,.82);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);box-shadow:0 1px 8px rgba(0,0,0,.05)}
+.header-in{max-width:1280px;margin:0 auto;padding:0 32px;height:80px;display:flex;align-items:center;justify-content:space-between;gap:24px}
+.brand{display:flex;flex-direction:column}
+.brand .name{font-size:16px;line-height:24px;font-weight:600;letter-spacing:-.01em}
+.brand .tag{font-size:12px;line-height:16px;font-weight:500;color:var(--on-surface-variant)}
+.header-right{display:flex;align-items:center;gap:40px}
+nav.main{display:flex;align-items:center;gap:24px}
+nav.main a{font-size:13px;line-height:18px;font-weight:500;color:var(--on-surface-variant);transition:color .15s}
+nav.main a:hover{color:var(--on-surface)}
+nav.main a.active{color:var(--primary);font-weight:600}
+.avatar{width:32px;height:32px;border-radius:9999px;background:var(--primary);color:var(--on-primary);display:flex;align-items:center;justify-content:center;flex:none}
+.avatar .material-symbols-outlined{font-size:18px}
+nav.mobile{display:none}
+
+/* ---------- layout ---------- */
+main{max-width:1280px;margin:0 auto;padding:80px 32px 0;min-height:60vh}
+.page-head{padding:24px 0 8px}
+.summary{display:flex;align-items:center;gap:8px;color:var(--on-surface-variant);font-size:14px}
+.summary .dot{width:8px;height:8px;border-radius:9999px;background:var(--primary);flex:none}
+.summary b{font-size:15px;font-weight:600;color:var(--on-surface)}
+.summary b.og{color:var(--primary)}
+.head-row{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px;margin-top:20px}
+.segment{display:inline-flex;align-items:center;background:var(--surface-container-high);padding:4px;border-radius:9999px;box-shadow:0 1px 2px rgba(0,0,0,.05)}
+.segment button{border:0;background:transparent;cursor:pointer;padding:6px 24px;border-radius:9999px;font-family:inherit;font-size:13px;font-weight:500;color:var(--on-surface-variant);transition:all .2s}
+.segment button:hover{color:var(--on-surface)}
+.segment button.on{background:var(--surface-container-lowest);color:var(--primary);font-weight:600;box-shadow:0 1px 3px rgba(0,0,0,.12)}
+.update-note{display:flex;align-items:center;gap:4px;font-size:12px;font-weight:500;color:var(--on-surface-variant)}
+.update-note .material-symbols-outlined{font-size:16px}
+h2.view-title{font-size:28px;line-height:38px;font-weight:600;letter-spacing:-.015em;padding:24px 0 4px}
+.view-sub{color:var(--on-surface-variant);margin-bottom:8px}
+.view-note{font-size:13px;line-height:20px;color:var(--on-surface-variant);margin-bottom:8px}
+
+/* ---------- day sections / gallery ---------- */
+section.day{padding:28px 0 12px}
+.day-head{display:flex;align-items:baseline;gap:16px;padding-bottom:20px}
+.day-head h2{font-size:28px;line-height:38px;font-weight:600;letter-spacing:-.015em}
+.day-head .count{font-size:13px;line-height:18px;font-weight:500;color:var(--primary);background:var(--primary-fixed);padding:2px 8px;border-radius:9999px}
+.gallery{display:flex;flex-wrap:wrap;gap:24px;align-items:flex-start}
+.gallery::after{content:"";flex-grow:100000;flex-basis:0;height:0}
+.card{flex-grow:calc(var(--arr)*100);flex-basis:calc(var(--arr)*var(--rowh));min-width:0;background:var(--surface-container-lowest);border-radius:12px;overflow:hidden;box-shadow:0 1px 3px rgba(27,28,25,.07);transition:box-shadow .3s;display:block}
+.card:hover{box-shadow:0 16px 32px -12px rgba(27,28,25,.28)}
+.thumb{position:relative;aspect-ratio:var(--arstr);overflow:hidden;background:var(--surface-container-highest)}
+.thumb img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .5s}
+.card:hover .thumb img{transform:scale(1.05)}
+.chip{position:absolute;top:12px;left:12px;display:inline-flex;align-items:center;gap:6px;background:rgba(255,255,255,.9);backdrop-filter:blur(6px);padding:3px 10px 3px 8px;border-radius:9999px;font-size:12px;font-weight:500;color:var(--on-surface);box-shadow:0 1px 4px rgba(0,0,0,.12);z-index:2}
+.chip .dot{width:7px;height:7px;border-radius:9999px;flex:none}
+.badge-upcoming{position:absolute;top:12px;right:12px;background:var(--primary);color:var(--on-primary);font-size:11px;font-weight:600;padding:4px 10px;border-radius:9999px;z-index:2;box-shadow:0 1px 4px rgba(0,0,0,.2)}
+.overlay{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:flex-end;padding:20px;background:linear-gradient(to top,rgba(10,5,18,.93) 0%,rgba(10,5,18,.5) 52%,rgba(10,5,18,0) 78%);opacity:0;transition:opacity .25s;z-index:1}
+.card:hover .overlay,.card:focus-visible .overlay{opacity:1}
+.ov-chan{display:flex;align-items:center;gap:8px;margin-bottom:6px;min-width:0}
+.badge-official{background:var(--primary);color:var(--on-primary);font-size:11px;line-height:14px;font-weight:600;padding:2px 7px;border-radius:4px;flex:none}
+.ov-chan .ch-name{font-size:12px;font-weight:500;color:rgba(255,255,255,.78);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ov-title{font-size:16px;line-height:24px;font-weight:600;color:#fff;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;margin-bottom:10px}
+.ov-meta{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.ov-members{display:flex;align-items:center;gap:7px;font-size:13px;font-weight:500;color:#fff;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ov-members .dot{width:8px;height:8px;border-radius:9999px;flex:none}
+.ov-when{font-size:12px;font-weight:500;color:rgba(255,255,255,.8);flex:none}
+.mtext{display:none;padding:12px 14px 14px}
+.mtext .t{font-size:15px;line-height:22px;font-weight:600;height:44px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.mtext .mrow{display:flex;align-items:center;gap:7px;margin-top:8px;font-size:13px;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mtext .mrow .dot{width:8px;height:8px;border-radius:9999px;flex:none}
+.mtext .meta{margin-top:4px;font-size:12px;font-weight:500;color:var(--on-surface-variant)}
+.empty{padding:32px 0;color:var(--on-surface-variant)}
+
+/* ---------- toolbar / list ---------- */
+.toolbar{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin:16px 0 8px}
+.toolbar input[type="search"]{flex:1 1 220px;font-family:inherit;font-size:14px;padding:10px 16px;border:1px solid var(--outline-variant);border-radius:9999px;background:var(--surface-container-lowest);color:var(--on-surface)}
+.toolbar select{font-family:inherit;font-size:13px;font-weight:500;padding:9px 12px;border:1px solid var(--outline-variant);border-radius:9999px;background:var(--surface-container-lowest);color:var(--on-surface);max-width:220px}
+.count-line{font-size:13px;font-weight:500;color:var(--on-surface-variant);margin:8px 0 16px}
+.count-line b{color:var(--primary);font-size:15px}
+.vlist{display:flex;flex-direction:column;gap:12px}
+.vrow{display:flex;gap:16px;background:var(--surface-container-lowest);border-radius:12px;overflow:hidden;box-shadow:0 1px 3px rgba(27,28,25,.07);padding:12px;align-items:center}
+.vrow .th{width:156px;height:88px;border-radius:8px;overflow:hidden;flex:none;background:var(--surface-container-highest);display:block}
+.vrow .th img{width:100%;height:100%;object-fit:contain;display:block}
+.vrow .info{flex:1;min-width:0}
+.vrow .t{font-size:15px;line-height:22px;font-weight:600;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.vrow .t:hover{text-decoration:underline}
+.vrow .mem{display:flex;align-items:center;gap:7px;margin-top:6px;font-size:13px;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.vrow .mem .dot{width:8px;height:8px;border-radius:9999px;flex:none}
+.vrow .mem a:hover{color:var(--primary);text-decoration:underline}
+.vrow .meta{margin-top:4px;font-size:12px;font-weight:500;color:var(--on-surface-variant);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pill{display:inline-block;font-size:11px;line-height:14px;font-weight:600;padding:2px 7px;border-radius:4px;background:var(--primary-fixed);color:var(--on-primary-fixed);vertical-align:2px}
+.pill.solid{background:var(--primary);color:var(--on-primary);border-radius:9999px;padding:3px 9px}
+
+/* ---------- members ---------- */
+.mgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(232px,1fr));gap:16px}
+.mcard{background:var(--surface-container-lowest);border-radius:12px;box-shadow:0 1px 3px rgba(27,28,25,.07);padding:16px 18px;display:block;transition:box-shadow .25s}
+.mcard:hover{box-shadow:0 10px 24px -10px rgba(27,28,25,.25)}
+.mcard .nm{font-size:17px;font-weight:600;display:flex;align-items:center;gap:8px}
+.mcard .nm .dot{width:9px;height:9px;border-radius:9999px;flex:none}
+.mcard .yomi{font-size:12px;color:var(--on-surface-variant);margin-top:1px}
+.mcard .row{margin-top:10px;font-size:12px;font-weight:500;color:var(--on-surface-variant);display:flex;justify-content:space-between;gap:8px}
+.mcard .row b{color:var(--on-surface);font-size:13px}
+.backlink{display:inline-flex;align-items:center;gap:4px;font-size:13px;font-weight:500;color:var(--primary);margin-top:24px}
+.member-head{padding:12px 0 4px}
+.member-head h2{font-size:28px;line-height:38px;font-weight:600;letter-spacing:-.015em;display:flex;align-items:center;gap:10px}
+.member-head h2 .dot{width:11px;height:11px;border-radius:9999px;flex:none}
+.member-facts{display:flex;flex-wrap:wrap;gap:10px 28px;margin:14px 0 6px}
+.member-facts div{font-size:12px;font-weight:500;color:var(--on-surface-variant)}
+.member-facts div b{display:block;font-size:14px;color:var(--on-surface);margin-top:1px}
+.member-note{font-size:13px;color:var(--on-surface-variant);margin:6px 0 2px}
+h3.sec{font-size:18px;font-weight:600;margin:26px 0 14px}
+
+/* ---------- watch status ---------- */
+.watch-summary{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 4px}
+.watch-summary .ws{background:var(--surface-container-high);border-radius:9999px;padding:5px 14px;font-size:13px;font-weight:500;color:var(--on-surface-variant)}
+.watch-summary .ws b{color:var(--on-surface);font-size:14px}
+.seg-scroll{overflow-x:auto;max-width:100%;padding-bottom:2px}
+.seg-scroll .segment{white-space:nowrap}
+.watch-alert{background:#fdecea;border:1px solid #e5a09b;color:#7a1f1a;border-radius:12px;padding:12px 16px;font-size:13px;line-height:20px;margin:12px 0 4px}
+.watch-tools{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 4px}
+.watch-tools button{font-family:inherit;font-size:13px;font-weight:500;padding:8px 16px;border:1px solid var(--outline-variant);border-radius:9999px;background:var(--surface-container-lowest);color:var(--on-surface);cursor:pointer}
+.watch-tools button:hover{border-color:var(--primary);color:var(--primary)}
+.wrow{display:flex;gap:16px;background:var(--surface-container-lowest);border-radius:12px;overflow:hidden;box-shadow:0 1px 3px rgba(27,28,25,.07);padding:12px;align-items:center}
+.wrow .th{width:156px;height:88px;border-radius:8px;overflow:hidden;flex:none;background:var(--surface-container-highest);display:block}
+.wrow .th img{width:100%;height:100%;object-fit:contain;display:block}
+.wrow .info{flex:1;min-width:0}
+.wrow .t{font-size:15px;line-height:22px;font-weight:600;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.wrow .t:hover{text-decoration:underline}
+.wrow .mem{display:flex;align-items:center;gap:7px;margin-top:6px;font-size:13px;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.wrow .mem .dot{width:8px;height:8px;border-radius:9999px;flex:none}
+.wrow .meta{margin-top:4px;font-size:12px;font-weight:500;color:var(--on-surface-variant);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.state-btn{flex:none;display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:8px 16px;border-radius:9999px;border:1px solid var(--outline-variant);background:var(--surface-container-lowest);font-family:inherit;font-size:13px;font-weight:600;color:var(--on-surface-variant);cursor:pointer}
+.state-btn .material-symbols-outlined{font-size:18px}
+.state-btn.st-watched{background:#e3f2e4;border-color:#9ccc9f;color:#256b2e}
+.state-btn.st-later{background:#fff3d6;border-color:#ecc96a;color:#7a5b00}
+.state-btn.st-skip{background:var(--surface-container-high);border-color:var(--outline-variant);color:var(--on-surface-variant)}
+.sheet-back{position:fixed;inset:0;background:rgba(20,16,28,.45);z-index:90;display:flex;align-items:flex-end;justify-content:center}
+.sheet{background:var(--surface-container-lowest);width:100%;max-width:480px;border-radius:20px 20px 0 0;padding:20px 20px 28px;box-shadow:0 -8px 32px rgba(0,0,0,.25)}
+.sheet h3{font-size:15px;font-weight:600;margin:0 0 4px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.sheet .sheet-sub{font-size:12px;color:var(--on-surface-variant);margin-bottom:14px}
+.sheet button.opt{display:flex;align-items:center;gap:12px;width:100%;min-height:52px;padding:10px 14px;border:1px solid var(--outline-variant);border-radius:12px;background:var(--surface-container-lowest);font-family:inherit;font-size:15px;font-weight:500;color:var(--on-surface);cursor:pointer;margin-bottom:8px;text-align:left}
+.sheet button.opt .material-symbols-outlined{font-size:22px}
+.sheet button.opt.sel{border-color:var(--primary);background:var(--primary-fixed);font-weight:600}
+.sheet button.cancel{width:100%;min-height:48px;border:0;background:transparent;font-family:inherit;font-size:14px;font-weight:500;color:var(--on-surface-variant);cursor:pointer}
+@media (max-width:767px){
+  .wrow{gap:12px;padding:10px}
+  .wrow .th{width:112px;height:64px}
+  .state-btn{padding:8px 10px}
+  .state-btn .st-label{display:none}
+  .segment button{padding:6px 14px}
+}
+
+/* ---------- footer ---------- */
+footer.site{margin-top:56px;background:var(--surface-container-low)}
+.footer-in{max-width:1280px;margin:0 auto;padding:32px;display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between}
+.footer-in .c{font-size:13px;font-weight:500}
+.footer-in .tag{font-size:12px;color:var(--on-surface-variant)}
+.footer-note{max-width:1280px;margin:0 auto;padding:0 32px 32px;font-size:12px;color:var(--on-surface-variant)}
+
+/* ---------- responsive ---------- */
+@media (max-width:1023px){
+  :root{--rowh:224px}
+}
+@media (max-width:767px){
+  :root{--rowh:200px}
+  .header-in{height:64px;padding:0 20px}
+  .brand .tag{display:none}
+  .header-right nav.main,.avatar{display:none}
+  nav.mobile{display:flex;gap:20px;padding:0 20px 12px}
+  nav.mobile a{font-size:13px;font-weight:500;color:var(--on-surface-variant)}
+  nav.mobile a.active{color:var(--primary);font-weight:600}
+  main{padding:118px 20px 0}
+  .gallery{gap:16px}
+  .card.portrait{flex-basis:calc(var(--arr)*var(--rowh)*1.35)}
+  .overlay{display:none}
+  .mtext{display:block}
+  .day-head h2,h2.view-title{font-size:22px;line-height:30px}
+  .vrow{gap:12px;padding:10px}
+  .vrow .th{width:128px;height:72px}
+  .mgrid{grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:12px}
+  .footer-in{padding:24px 20px}
+  .footer-note{padding:0 20px 24px}
+}
+</style>
+</head>
+<body>
+<header class="site">
+  <div class="header-in">
+    <div class="brand">
+      <span class="name">坂道出演情報</span>
+      <span class="tag">卒業した後も、その人の活動を追い続けられる場所</span>
+    </div>
+    <div class="header-right">
+      <nav class="main" id="nav-main">
+        <a href="#/new" data-route="new">新着動画</a>
+        <a href="#/all" data-route="all">全動画</a>
+        <a href="#/members" data-route="members">メンバー</a>
+        <a href="#/watch" data-route="watch">視聴状況</a>
+      </nav>
+    </div>
+  </div>
+  <nav class="mobile" id="nav-mobile">
+    <a href="#/new" data-route="new">新着動画</a>
+    <a href="#/all" data-route="all">全動画</a>
+    <a href="#/members" data-route="members">メンバー</a>
+    <a href="#/watch" data-route="watch">視聴状況</a>
+  </nav>
+</header>
+
+<main id="main">
+  <p class="empty" id="loading">読み込み中…</p>
+
+  <!-- 新着動画 -->
+  <section id="view-new" class="hidden">
+    <div class="page-head">
+      <p class="summary"><span class="dot"></span><span>朝6時までの24時間で <b id="sum-total">-</b> 件の新着（うちOGの出演 <b class="og" id="sum-og">-</b> 件）</span><span id="sum-updated"></span></p>
+      <div class="head-row">
+        <div class="segment" id="seg-new" role="tablist" aria-label="メンバー区分フィルター">
+          <button type="button" data-filter="all" class="on">すべて</button>
+          <button type="button" data-filter="active">現役</button>
+          <button type="button" data-filter="og">OG</button>
+        </div>
+        <span class="update-note"><span class="material-symbols-outlined">schedule</span>データは毎日6時ごろ更新されます</span>
+      </div>
+    </div>
+    <div id="days"></div>
+  </section>
+
+  <!-- 全動画 -->
+  <section id="view-all" class="hidden">
+    <h2 class="view-title">全動画</h2>
+    <p class="view-sub">掲載中のすべての動画から、検索・絞り込みができます。</p>
+    <p class="view-note">ここでの「すべて」は、2026年11月22日の収集開始以降に見つかった動画のうち、掲載対象（公式チャンネルの動画と、正規のチャンネルと判定した外部チャンネルの出演動画）を指します。収集開始より前に公開された動画は、見つかったものだけが含まれます。</p>
+    <div class="toolbar">
+      <input id="aq" type="search" placeholder="タイトル・チャンネル名・メンバー名で検索">
+      <div class="segment" id="seg-all" role="tablist" aria-label="メンバー区分フィルター">
+        <button type="button" data-filter="all" class="on">すべて</button>
+        <button type="button" data-filter="active">現役</button>
+        <button type="button" data-filter="og">OG</button>
+      </div>
+    </div>
+    <div class="toolbar">
+      <select id="af-family">
+        <option value="">グループ：すべて</option>
+        <option value="nogizaka">乃木坂46系</option>
+        <option value="keyaki_sakura">欅坂46・櫻坂46系</option>
+        <option value="keyaki_hinata">けやき坂46・日向坂46系</option>
+      </select>
+      <select id="af-category">
+        <option value="">区分：すべて</option>
+        <option value="official">公式</option>
+        <option value="appearance">出演</option>
+      </select>
+      <select id="af-member"><option value="">メンバー：すべて</option></select>
+      <select id="af-gen"><option value="">期：すべて</option></select>
+      <select id="af-sort">
+        <option value="new">新着順</option>
+        <option value="views">再生数順</option>
+      </select>
+    </div>
+    <p class="count-line" id="all-count"></p>
+    <div class="vlist" id="all-list"></div>
+    <p class="empty hidden" id="all-empty">条件に合う動画がありません。</p>
+  </section>
+
+  <!-- メンバー -->
+  <section id="view-members" class="hidden">
+    <h2 class="view-title">メンバー</h2>
+    <p class="view-sub">対象メンバー全員の、出演動画へのリンクです。</p>
+    <div class="toolbar">
+      <input id="mq" type="search" placeholder="名前・よみで検索">
+      <div class="segment" id="seg-members" role="tablist" aria-label="現役・OGフィルター">
+        <button type="button" data-filter="all" class="on">すべて</button>
+        <button type="button" data-filter="active">現役</button>
+        <button type="button" data-filter="og">OG</button>
+      </div>
+    </div>
+    <div class="toolbar">
+      <select id="mf-family">
+        <option value="">グループ：すべて</option>
+        <option value="nogizaka">乃木坂46系</option>
+        <option value="keyaki_sakura">欅坂46・櫻坂46系</option>
+        <option value="keyaki_hinata">けやき坂46・日向坂46系</option>
+      </select>
+      <select id="mf-gen"><option value="">期：すべて</option></select>
+      <select id="mf-sort">
+        <option value="roster">名簿順</option>
+        <option value="count">出演数が多い順</option>
+        <option value="recent">最近出演した順</option>
+      </select>
+    </div>
+    <p class="count-line" id="members-count"></p>
+    <div class="mgrid" id="members-grid"></div>
+    <p class="empty hidden" id="members-empty">条件に合うメンバーがいません。</p>
+  </section>
+
+  <!-- 視聴状況 -->
+  <section id="view-watch" class="hidden">
+    <h2 class="view-title">視聴状況</h2>
+    <p class="view-sub">各動画に「視聴済み」「あとで見る」「視聴予定なし」を設定して管理できます。</p>
+    <p class="view-note">状態はこの端末のブラウザ内に保存されます。ブラウザのデータを消去すると失われるため、大切な記録は下の「書き出し」で保存してください。</p>
+    <p class="watch-alert hidden" id="watch-storage-alert" role="alert"></p>
+    <div class="watch-summary" id="watch-summary"></div>
+    <div class="toolbar">
+      <input id="wq" type="search" placeholder="タイトル・チャンネル名・メンバー名で検索">
+    </div>
+    <div class="seg-scroll"><div class="segment" id="seg-watch-state" role="tablist" aria-label="視聴状態フィルター">
+      <button type="button" data-filter="all" class="on">すべて</button>
+      <button type="button" data-filter="unset">未設定</button>
+      <button type="button" data-filter="watched">視聴済み</button>
+      <button type="button" data-filter="later">あとで見る</button>
+      <button type="button" data-filter="skip">視聴予定なし</button>
+    </div></div>
+    <div class="toolbar">
+      <div class="segment" id="seg-watch" role="tablist" aria-label="メンバー区分フィルター">
+        <button type="button" data-filter="all" class="on">すべて</button>
+        <button type="button" data-filter="active">現役</button>
+        <button type="button" data-filter="og">OG</button>
+      </div>
+      <select id="wf-family">
+        <option value="">グループ：すべて</option>
+        <option value="nogizaka">乃木坂46系</option>
+        <option value="keyaki_sakura">欅坂46・櫻坂46系</option>
+        <option value="keyaki_hinata">けやき坂46・日向坂46系</option>
+      </select>
+      <select id="wf-member"><option value="">メンバー：すべて</option></select>
+      <select id="wf-gen"><option value="">期：すべて</option></select>
+      <select id="wf-sort">
+        <option value="new">新着順</option>
+        <option value="views">再生数順</option>
+      </select>
+    </div>
+    <p class="count-line" id="watch-count"></p>
+    <div class="vlist" id="watch-list"></div>
+    <p class="empty hidden" id="watch-empty">条件に合う動画がありません。</p>
+    <div class="watch-tools">
+      <button type="button" id="watch-export">視聴状況を書き出す（JSON）</button>
+      <button type="button" id="watch-import">視聴状況を読み込む（JSON）</button>
+      <input type="file" id="watch-import-file" accept="application/json,.json" class="hidden">
+    </div>
+    <p class="view-note" id="watch-io-note"></p>
+  </section>
+
+  <!-- メンバー詳細 -->
+  <section id="view-member" class="hidden">
+    <a class="backlink" href="#/members"><span class="material-symbols-outlined">arrow_back</span>メンバー一覧へ</a>
+    <div id="member-detail"></div>
+  </section>
+</main>
+
+<footer class="site">
+  <div class="footer-in">
+    <span class="c">© 2025 坂道出演情報</span>
+    <span class="tag">卒業した後も、その人の活動を追い続けられる場所</span>
+  </div>
+  <p class="footer-note">掲載対象は、公式チャンネルの動画と、正規のチャンネルと判定した外部チャンネルの出演動画のみです。切り抜き・まとめ等のチャンネルの動画は、収集していても掲載しません。状態（現役/OG）は卒業日と今日の日付の比較で表示時に判定しています。</p>
+</footer>
+
+<script>
+const FAMCOLOR = {nogizaka:"var(--g-nogizaka)", keyaki_sakura:"var(--g-sakura)", keyaki_hinata:"var(--g-hinata)"};
+const FAM_SHORT = {nogizaka:"乃木坂", keyaki_sakura:"櫻坂系", keyaki_hinata:"日向坂系"};
+const WD = ["日","月","火","水","木","金","土"];
+const esc = s => String(s ?? "").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
+const todayStr = () => { const d = new Date(); return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0"); };
+const statusOf = m => (!m.graduation_date || m.graduation_date > todayStr()) ? "active" : "og";
+const genKeyOf = m => m.family + ":" + (m.generation.group == null ? "label:" + m.generation.label : "group:" + m.generation.group);
+
+let MEMBERS = [], VIDEOS = [], MEMBERS_META = {}, VIDEOS_META = {};
+const memberByName = {};
+const memberStats = {}; // name -> {count, latest}
+
+function groupNameOf(m){
+  const b = (MEMBERS_META.rename_boundaries || {})[m.family];
+  if(!b) return "乃木坂46";
+  const ref = m.graduation_date || todayStr();
+  return ref <= b.old_until ? b.old : b.new;
+}
+function famOf(name){ const m = memberByName[name]; return m ? m.family : null; }
+function isOGName(name){ const m = memberByName[name]; return m ? statusOf(m) === "og" : false; }
+
+function enrich(v){
+  const hasActive = v.members.length === 0 ? v.category === "official" : v.members.some(n => !isOGName(n));
+  const hasOG = v.members.some(n => isOGName(n));
+  const vertical = !!v.is_short || (Array.isArray(v.oar) && v.oar[0] < v.oar[1]);
+  let arw = 16, arh = 9, src, fallback;
+  if(vertical && Array.isArray(v.oar)){
+    src = "https://i.ytimg.com/vi/" + v.video_id + "/oardefault.jpg";
+    fallback = "https://i.ytimg.com/vi/" + v.video_id + "/maxresdefault.jpg";
+    arw = v.oar[0]; arh = v.oar[1];
+  } else if(vertical){
+    src = "https://i.ytimg.com/vi/" + v.video_id + "/maxresdefault.jpg";
+    fallback = v.thumbnail; arw = 9; arh = 16;
+  } else {
+    src = "https://i.ytimg.com/vi/" + v.video_id + "/maxresdefault.jpg";
+    fallback = v.thumbnail;
+  }
+  return Object.assign({}, v, {hasActive, hasOG, vertical, arw, arh, src, fallback, pub: new Date(v.published_at)});
+}
+
+/* ---------- 表示ヘルパー ---------- */
+function jst(d){ return new Date(d.getTime() + 9*3600*1000); }
+function relTime(d, now){
+  const min = Math.max(1, Math.round((now - d)/60000));
+  if(min < 60) return min + "分前";
+  const h = Math.floor(min/60);
+  if(h < 24) return h + "時間前";
+  return Math.floor(h/24) + "日前";
+}
+function hm(d){ const j = jst(d); return (j.getUTCMonth()+1)+"/"+j.getUTCDate()+" " + String(j.getUTCHours()).padStart(2,"0")+":"+String(j.getUTCMinutes()).padStart(2,"0"); }
+function ymd(d){ const j = jst(d); return j.getUTCFullYear()+"/"+(j.getUTCMonth()+1)+"/"+j.getUTCDate(); }
+function fmtViews(v){
+  if(v == null) return "―";
+  if(v >= 10000){ const s = (Math.round(v/1000)/10).toString().replace(/\.0$/,""); return s + "万回"; }
+  return v.toLocaleString("ja-JP") + "回";
+}
+/* 個人名が特定できない動画は、タイトル・チャンネル名からグループ名を特定して表示する */
+const GROUP_NAMES = [
+  {name:"乃木坂46", fam:"nogizaka", pats:["乃木坂46","乃木坂配信中"]},
+  {name:"櫻坂46", fam:"keyaki_sakura", pats:["櫻坂46"]},
+  {name:"欅坂46", fam:"keyaki_sakura", pats:["欅坂46"]},
+  {name:"日向坂46", fam:"keyaki_hinata", pats:["日向坂46","日向坂ちゃんねる","ひなた坂46"]},
+  {name:"けやき坂46", fam:"keyaki_hinata", pats:["けやき坂46"]},
+];
+function groupLabel(v){
+  const hay = (v.title || "") + " " + (v.channel_title || "");
+  const found = GROUP_NAMES.filter(g => g.pats.some(p => hay.includes(p)));
+  if(found.length === 0) return {text:"坂道グループ", fam:null};
+  return {text: found.map(g => g.name).join("、"), fam: found[0].fam};
+}
+function memberLabel(v){
+  if(v.members.length === 0) return groupLabel(v);
+  const names = v.members.slice(0,2).join("、");
+  const rest = v.members.length > 2 ? " ほか" + (v.members.length-2) + "名" : "";
+  return {text: names + rest, fam: famOf(v.members[0])};
+}
+function memberLinks(v){
+  if(v.members.length === 0){ const g = groupLabel(v); return '<span class="mem"><span class="dot" style="background:' + (g.fam ? FAMCOLOR[g.fam] : "var(--primary-fixed-dim)") + '"></span>' + esc(g.text) + '</span>'; }
+  const fam = famOf(v.members[0]);
+  const links = v.members.map(n => '<a href="#/member/' + encodeURIComponent(n) + '">' + esc(n) + '</a>').join("、");
+  return '<span class="mem"><span class="dot" style="background:' + (fam ? FAMCOLOR[fam] : "var(--primary-fixed-dim)") + '"></span><span style="overflow:hidden;text-overflow:ellipsis">' + links + '</span></span>';
+}
+
+/* ---------- 新着動画 ---------- */
+let newFilter = "all";
+function dayKey(d){ const j = jst(d); return j.getUTCFullYear()+"-"+(j.getUTCMonth()+1)+"-"+j.getUTCDate(); }
+function dayLabel(d, now){
+  const j = jst(d), t = jst(now);
+  const md = (j.getUTCMonth()+1)+"月"+j.getUTCDate()+"日（"+WD[j.getUTCDay()]+"）";
+  const same = (a,b) => a.getUTCFullYear()===b.getUTCFullYear() && a.getUTCMonth()===b.getUTCMonth() && a.getUTCDate()===b.getUTCDate();
+  if(same(j,t)) return "今日 " + md;
+  if(same(j, new Date(t.getTime() - 24*3600*1000))) return "昨日 " + md;
+  return md;
+}
+function cardHTML(v, now){
+  const ml = memberLabel(v);
+  const dotColor = ml.fam ? FAMCOLOR[ml.fam] : "var(--primary-fixed-dim)";
+  const upcoming = v.broadcast_content === "upcoming";
+  const when = upcoming && v.scheduled_start_time ? new Date(v.scheduled_start_time) : v.pub;
+  const badge = upcoming ? '<span class="badge-upcoming">公開予約 ' + hm(when) + '</span>' : "";
+  const official = v.category === "official" ? '<span class="badge-official">公式</span>' : "";
+  const arr = (v.arw/v.arh).toFixed(4);
+  return '<a class="card' + (v.vertical ? " portrait" : "") + '" style="--arr:' + arr + ';--arstr:' + v.arw + '/' + v.arh + '" href="' + esc(v.url) + '" target="_blank" rel="noopener">'
+    + '<div class="thumb"><img src="' + v.src + '" alt="" loading="lazy" onerror="this.onerror=null;this.src=\'' + v.fallback + '\'">'
+    + '<span class="chip"><span class="dot" style="background:' + dotColor + '"></span>' + relTime(v.pub, now) + '</span>'
+    + badge
+    + '<div class="overlay"><div class="ov-chan">' + official + '<span class="ch-name">' + esc(v.channel_title) + '</span></div>'
+    + '<div class="ov-title">' + esc(v.title) + '</div>'
+    + '<div class="ov-meta"><span class="ov-members"><span class="dot" style="background:' + dotColor + '"></span>' + esc(ml.text) + '</span>'
+    + '<span class="ov-when">' + hm(v.pub) + ' ・ ' + fmtViews(v.views) + '</span></div></div>'
+    + '</div>'
+    + '<div class="mtext"><div class="t">' + esc(v.title) + '</div>'
+    + '<div class="mrow"><span class="dot" style="background:' + dotColor + '"></span>' + esc(ml.text) + '</div>'
+    + '<div class="meta">' + esc(v.channel_title) + ' ・ ' + relTime(v.pub, now) + ' ・ ' + fmtViews(v.views) + '</div></div>'
+    + '</a>';
+}
+function renderNew(){
+  const now = new Date();
+  // 新着の基準は毎朝6時（JST）に固定する（2026-12-11ユーザーの決定）。
+  // データ更新時刻以前で最も新しい朝6時を基準に、そこから遡る24時間に
+  // 公開された動画を出す。夕方以降の再生成で枠がずれて
+  // その日の新着が消えるのを防ぐため。
+  const updAt = VIDEOS_META.updated_at ? new Date(VIDEOS_META.updated_at) : now;
+  const j = jst(updAt);
+  let anchorJst = Date.UTC(j.getUTCFullYear(), j.getUTCMonth(), j.getUTCDate(), 6, 0, 0);
+  if(anchorJst > j.getTime()) anchorJst -= 24*3600*1000;
+  const anchor = new Date(anchorJst - 9*3600*1000);
+  const winStart = new Date(anchor.getTime() - 24*3600*1000);
+  const win = VIDEOS.filter(v => v.pub >= winStart && v.pub <= anchor);
+  const upd = document.getElementById("sum-updated");
+  const aj = jst(anchor), bj = jst(winStart);
+  if(upd) upd.textContent = "（" + (bj.getUTCMonth()+1) + "月" + bj.getUTCDate() + "日6時〜" + (aj.getUTCMonth()+1) + "月" + aj.getUTCDate() + "日6時に公開）";
+  const vis = win.filter(v => newFilter === "all" || (newFilter === "active" ? v.hasActive : v.hasOG));
+  document.getElementById("sum-total").textContent = vis.length;
+  document.getElementById("sum-og").textContent = vis.filter(v => v.hasOG).length;
+  const groups = new Map();
+  vis.forEach(v => { const k = dayKey(v.pub); if(!groups.has(k)) groups.set(k, []); groups.get(k).push(v); });
+  const root = document.getElementById("days");
+  if(vis.length === 0){ root.innerHTML = '<p class="empty">この24時間の新着動画はありません。</p>'; return; }
+  root.innerHTML = Array.from(groups.entries()).map(([k, list]) =>
+    '<section class="day"><div class="day-head"><h2>' + dayLabel(list[0].pub, now) + '</h2><span class="count">' + list.length + '件</span></div>'
+    + '<div class="gallery">' + list.map(v => cardHTML(v, now)).join("") + '</div></section>'
+  ).join("");
+}
+
+/* ---------- 全動画 ---------- */
+let allFilter = "all";
+function vrowHTML(v){
+  const upcoming = v.broadcast_content === "upcoming";
+  const when = upcoming && v.scheduled_start_time ? new Date(v.scheduled_start_time) : null;
+  const pills = (v.category === "official" ? ' <span class="pill">公式</span>' : "")
+    + (upcoming ? ' <span class="pill solid">公開予約' + (when ? " " + hm(when) : "") + '</span>' : "");
+  return '<article class="vrow">'
+    + '<a class="th" href="' + esc(v.url) + '" target="_blank" rel="noopener"><img src="' + v.src + '" alt="" loading="lazy" onerror="this.onerror=null;this.src=\'' + v.fallback + '\'"></a>'
+    + '<div class="info"><a class="t" href="' + esc(v.url) + '" target="_blank" rel="noopener">' + esc(v.title) + '</a>' + pills
+    + memberLinks(v)
+    + '<div class="meta">' + esc(v.channel_title) + ' ・ ' + ymd(v.pub) + " " + hm(v.pub).split(" ")[1] + ' ・ 再生 ' + fmtViews(v.views) + ' ・ 高評価 ' + (v.likes == null ? "―" : v.likes.toLocaleString("ja-JP")) + '</div>'
+    + '</div></article>';
+}
+function renderAll(){
+  const q = document.getElementById("aq").value.trim();
+  const fam = document.getElementById("af-family").value;
+  const cat = document.getElementById("af-category").value;
+  const mem = document.getElementById("af-member").value;
+  const gen = document.getElementById("af-gen").value;
+  const sort = document.getElementById("af-sort").value;
+  let list = VIDEOS.filter(v =>
+    (allFilter === "all" || (allFilter === "active" ? v.hasActive : v.hasOG)) &&
+    (!q || v.title.includes(q) || (v.channel_title || "").includes(q) || v.members.some(n => n.includes(q))) &&
+    (!cat || v.category === cat) &&
+    (!fam || v.members.some(n => { const m = memberByName[n]; return m && m.family === fam; })) &&
+    (!mem || v.members.includes(mem)) &&
+    (!gen || v.members.some(n => { const m = memberByName[n]; return m && genKeyOf(m) === gen; }))
+  );
+  list.sort((a,b) => sort === "views" ? (b.views ?? -1) - (a.views ?? -1) : b.pub - a.pub);
+  document.getElementById("all-count").innerHTML = "<b>" + list.length + "</b> 件の動画";
+  document.getElementById("all-list").innerHTML = list.map(vrowHTML).join("");
+  document.getElementById("all-empty").classList.toggle("hidden", list.length > 0);
+}
+
+/* ---------- メンバー ---------- */
+let memFilter = "all";
+function renderMembers(){
+  const q = document.getElementById("mq").value.trim();
+  const fam = document.getElementById("mf-family").value;
+  const gen = document.getElementById("mf-gen").value;
+  const sort = document.getElementById("mf-sort").value;
+  let list = MEMBERS.filter(m =>
+    (memFilter === "all" || statusOf(m) === memFilter) &&
+    (!q || m.name.includes(q) || (m.yomi || "").includes(q)) &&
+    (!fam || m.family === fam) &&
+    (!gen || genKeyOf(m) === gen)
+  );
+  if(sort === "count") list = [...list].sort((a,b) => (memberStats[b.name]?.count || 0) - (memberStats[a.name]?.count || 0));
+  if(sort === "recent") list = [...list].sort((a,b) => (memberStats[b.name]?.latest || "") .localeCompare(memberStats[a.name]?.latest || ""));
+  document.getElementById("members-count").innerHTML = "<b>" + list.length + "</b> 名のメンバー";
+  document.getElementById("members-grid").innerHTML = list.map(m => {
+    const st = statusOf(m);
+    const stText = st === "og" ? "OG" : (m.graduation_date ? "現役（" + m.graduation_date + " 卒業予定）" : "現役");
+    const s = memberStats[m.name] || {count:0, latest:null};
+    return '<a class="mcard" href="#/member/' + encodeURIComponent(m.name) + '">'
+      + '<div class="nm"><span class="dot" style="background:' + FAMCOLOR[m.family] + '"></span>' + esc(m.name) + '</div>'
+      + '<div class="yomi">' + esc(m.yomi || "") + '</div>'
+      + '<div class="row"><span>' + esc(groupNameOf(m)) + ' ・ ' + esc(m.generation.label) + '</span><span>' + stText + '</span></div>'
+      + '<div class="row"><span>出演動画</span><b>' + s.count + '件' + (s.latest ? '（最新 ' + s.latest.slice(5).replace("-", "/") + '）' : '') + '</b></div>'
+      + '</a>';
+  }).join("");
+  document.getElementById("members-empty").classList.toggle("hidden", list.length > 0);
+}
+function renderMember(name){
+  const m = memberByName[name];
+  const root = document.getElementById("member-detail");
+  if(!m){ root.innerHTML = '<p class="empty">メンバーが見つかりません。</p>'; return; }
+  const st = statusOf(m);
+  const list = VIDEOS.filter(v => v.members.includes(name));
+  const facts = [
+    ["グループ", groupNameOf(m) + "（" + (MEMBERS_META.families?.[m.family] || "") + "）"],
+    ["期", m.generation.label],
+    ["状態", st === "og" ? "OG" : "現役"],
+    ["加入日", m.join_date || "―"],
+    ["卒業日", m.graduation_date ? m.graduation_date + (st === "active" ? "（予定）" : "") : "―"],
+    ["出演動画", list.length + "件"],
+  ];
+  root.innerHTML = '<div class="member-head"><h2><span class="dot" style="background:' + FAMCOLOR[m.family] + '"></span>' + esc(m.name) + '</h2>'
+    + '<div class="yomi" style="font-size:13px;color:var(--on-surface-variant)">' + esc(m.yomi || "") + '</div></div>'
+    + '<div class="member-facts">' + facts.map(([k,v]) => '<div>' + k + '<b>' + esc(v) + '</b></div>').join("") + '</div>'
+    + (m.note ? '<p class="member-note">' + esc(m.note) + '</p>' : "")
+    + '<h3 class="sec">出演動画</h3>'
+    + (list.length ? '<div class="vlist">' + list.map(vrowHTML).join("") + '</div>' : '<p class="empty">掲載中の出演動画はまだありません。</p>');
+}
+
+/* ---------- 視聴状況ストア（画面から独立） ---------- */
+/* 保存形式: {version:1, items:{動画ID:{s:"watched"|"later"|"skip"|null, t:更新時刻ms}}}
+   s:null は解除のトゥームストーン。第2段階の同期・競合解決はこの層の外で別途設計する。 */
+const WATCH_STATES = {
+  watched: {label:"視聴済み", icon:"check_circle"},
+  later:   {label:"あとで見る", icon:"schedule"},
+  skip:    {label:"視聴予定なし", icon:"block"},
+};
+const WatchStore = (() => {
+  const KEY = "sakamichi-watch-v1";
+  const listeners = new Set();
+  let loadError = false;   // 読み込み失敗（アクセス不可・破損）。保存に成功したら解消
+  let backupFailed = false; // 破損データの退避にも失敗
+  let readError = false;    // storageイベント時の再読み込み失敗（現在のdataは保持）
+  let unsaved = false;     // メモリ上の変更が保存できていない
+  let data = load();
+  function empty(){ return {version:1, items:Object.create(null)}; }
+  function validItem(it){
+    return it && typeof it === "object"
+      && (it.s === null || Object.prototype.hasOwnProperty.call(WATCH_STATES, it.s))
+      && typeof it.t === "number" && isFinite(it.t) && it.t >= 0;
+  }
+  function validate(obj){
+    if(!obj || typeof obj !== "object" || obj.version !== 1
+       || !obj.items || typeof obj.items !== "object" || Array.isArray(obj.items)) return null;
+    const items = Object.create(null);
+    for(const [id, it] of Object.entries(obj.items)){
+      if(typeof id !== "string" || !/^[A-Za-z0-9_-]{1,64}$/.test(id)
+         || id === "__proto__" || id === "constructor" || id === "prototype"
+         || !validItem(it)) return null;
+      items[id] = {s: it.s, t: it.t};
+    }
+    return {version:1, items};
+  }
+  /* 読み込みを試みるだけの関数。失敗しても現在の状態には触れない。
+     戻り値: {ok:true, data} / {ok:false, raw}（rawは破損時の退避用、取得不可ならnull） */
+  function tryRead(){
+    let raw;
+    try { raw = localStorage.getItem(KEY); }
+    catch(e){ return {ok:false, raw:null}; }
+    if(!raw) return {ok:true, data:empty()};
+    let parsed = null;
+    try { parsed = validate(JSON.parse(raw)); } catch(e){}
+    if(!parsed) return {ok:false, raw};
+    return {ok:true, data:parsed};
+  }
+  function load(){
+    const r = tryRead();
+    if(r.ok) return r.data;
+    loadError = true;
+    if(r.raw){
+      /* 破損データを黙って捨てず、退避を試みてから空で開始する */
+      try { localStorage.setItem(KEY + "-backup", r.raw); }
+      catch(e){ backupFailed = true; }
+    }
+    return empty();
+  }
+  function persist(){
+    try {
+      localStorage.setItem(KEY, JSON.stringify(data));
+      unsaved = false;
+      loadError = false;
+      backupFailed = false;
+      readError = false;
+      return true;
+    } catch(e){
+      /* setItem の失敗では既存の保存データは書き換わらない */
+      unsaved = true;
+      return false;
+    }
+  }
+  function notify(){ listeners.forEach(fn => { try { fn(); } catch(e){} }); }
+  window.addEventListener("storage", e => {
+    if(e.key !== KEY) return;
+    const r = tryRead();
+    if(!r.ok){
+      /* 読み込み失敗時は現在のdataと未保存状態をそのまま保持する */
+      readError = true;
+      notify();
+      return;
+    }
+    readError = false;
+    loadError = false;
+    backupFailed = false;
+    if(unsaved){
+      /* 未保存の変更がある場合は、他タブの内容と動画ごとに新しい方を残して統合し、
+         未保存状態と警告は維持する */
+      for(const [id, it] of Object.entries(r.data.items)){
+        const cur = data.items[id];
+        if(!cur || it.t > cur.t) data.items[id] = it;
+      }
+    } else {
+      data = r.data;
+    }
+    notify();
+  });
+  return {
+    get(videoId){
+      const it = data.items[videoId];
+      return it && it.s ? it.s : null;
+    },
+    set(videoId, state){
+      if(state !== null && !WATCH_STATES[state]) return false;
+      data.items[videoId] = {s: state, t: Date.now()};
+      const ok = persist();
+      notify();
+      return ok;
+    },
+    counts(videoIds){
+      const c = {all:0, unset:0, watched:0, later:0, skip:0};
+      for(const id of videoIds){
+        c.all++;
+        const s = this.get(id);
+        if(s) c[s]++; else c.unset++;
+      }
+      return c;
+    },
+    exportJSON(){
+      return JSON.stringify({version:1, exported_at:new Date().toISOString(), items:data.items}, null, 2);
+    },
+    /* 検証に失敗したら既存データを変更せず null を返す。成功時は統合件数を返す。 */
+    importJSON(text){
+      let parsed;
+      try { parsed = JSON.parse(text); } catch(e){ return null; }
+      const incoming = validate(parsed);
+      if(!incoming) return null;
+      let changed = 0;
+      for(const [id, it] of Object.entries(incoming.items)){
+        const cur = data.items[id];
+        if(!cur || it.t > cur.t){ data.items[id] = it; changed++; }
+      }
+      let saved = true;
+      if(changed > 0){ saved = persist(); notify(); }
+      return {total:Object.keys(incoming.items).length, changed, saved};
+    },
+    onChange(fn){ listeners.add(fn); },
+    status(){ return {loadError, backupFailed, readError, unsaved}; },
+  };
+})();
+
+/* ---------- 視聴状況ページ ---------- */
+let watchFilter = "all";
+let watchStateFilter = "all";
+function stateBtnHTML(v){
+  const s = WatchStore.get(v.video_id);
+  const meta = s ? WATCH_STATES[s] : {label:"未設定", icon:"radio_button_unchecked"};
+  return '<button type="button" class="state-btn' + (s ? " st-" + s : "") + '" data-watch-btn="' + esc(v.video_id) + '" aria-label="視聴状態を変更：現在' + meta.label + '">'
+    + '<span class="material-symbols-outlined">' + meta.icon + '</span><span class="st-label">' + meta.label + '</span></button>';
+}
+function wrowHTML(v){
+  const upcoming = v.broadcast_content === "upcoming";
+  const when = upcoming && v.scheduled_start_time ? new Date(v.scheduled_start_time) : null;
+  const pills = (v.category === "official" ? ' <span class="pill">公式</span>' : "")
+    + (upcoming ? ' <span class="pill solid">公開予約' + (when ? " " + hm(when) : "") + '</span>' : "");
+  return '<article class="wrow">'
+    + '<a class="th" href="' + esc(v.url) + '" target="_blank" rel="noopener"><img src="' + v.src + '" alt="" loading="lazy" onerror="this.onerror=null;this.src=\'' + v.fallback + '\'"></a>'
+    + '<div class="info"><a class="t" href="' + esc(v.url) + '" target="_blank" rel="noopener">' + esc(v.title) + '</a>' + pills
+    + memberLinks(v)
+    + '<div class="meta">' + esc(v.channel_title) + ' ・ ' + ymd(v.pub) + " " + hm(v.pub).split(" ")[1] + ' ・ 再生 ' + fmtViews(v.views) + '</div>'
+    + '</div>' + stateBtnHTML(v) + '</article>';
+}
+function renderWatch(){
+  const q = document.getElementById("wq").value.trim();
+  const fam = document.getElementById("wf-family").value;
+  const mem = document.getElementById("wf-member").value;
+  const gen = document.getElementById("wf-gen").value;
+  const sort = document.getElementById("wf-sort").value;
+  const st = WatchStore.status();
+  const alert = document.getElementById("watch-storage-alert");
+  const msgs = [];
+  if(st.loadError) msgs.push("保存されていた視聴状況を読み込めませんでした。記録が破損しているか、ブラウザが保存領域へのアクセスを制限している可能性があります。"
+    + (st.backupFailed
+      ? "元のデータの退避にも失敗したため、新しく状態を保存すると元の記録は上書きされます。必要であれば、保存する前にブラウザの保存領域を確認してください。"
+      : "元のデータは退避済みで、新しく状態を保存するとこの警告は消えます。"));
+  if(st.readError) msgs.push("他のタブでの変更を読み込めませんでした。現在の表示内容を保持しています。");
+  if(st.unsaved) msgs.push("視聴状況をこの端末に保存できていません。画面上の変更は未保存で、ページを閉じると失われます。ブラウザの保存容量やプライベートブラウズの設定を確認してください。");
+  alert.textContent = msgs.join(" ");
+  alert.classList.toggle("hidden", msgs.length === 0);
+  const counts = WatchStore.counts(VIDEOS.map(v => v.video_id));
+  document.getElementById("watch-summary").innerHTML =
+    '<span class="ws">全 <b>' + counts.all + '</b> 本</span>'
+    + '<span class="ws">未設定 <b>' + counts.unset + '</b></span>'
+    + '<span class="ws">視聴済み <b>' + counts.watched + '</b></span>'
+    + '<span class="ws">あとで見る <b>' + counts.later + '</b></span>'
+    + '<span class="ws">視聴予定なし <b>' + counts.skip + '</b></span>';
+  let list = VIDEOS.filter(v =>
+    (watchFilter === "all" || (watchFilter === "active" ? v.hasActive : v.hasOG)) &&
+    (watchStateFilter === "all"
+      || (watchStateFilter === "unset" ? !WatchStore.get(v.video_id) : WatchStore.get(v.video_id) === watchStateFilter)) &&
+    (!q || v.title.includes(q) || (v.channel_title || "").includes(q) || v.members.some(n => n.includes(q))) &&
+    (!fam || v.members.some(n => { const m = memberByName[n]; return m && m.family === fam; })) &&
+    (!mem || v.members.includes(mem)) &&
+    (!gen || v.members.some(n => { const m = memberByName[n]; return m && genKeyOf(m) === gen; }))
+  );
+  list.sort((a,b) => sort === "views" ? (b.views ?? -1) - (a.views ?? -1) : b.pub - a.pub);
+  document.getElementById("watch-count").innerHTML = "<b>" + list.length + "</b> 件の動画";
+  document.getElementById("watch-list").innerHTML = list.map(wrowHTML).join("");
+  document.getElementById("watch-empty").classList.toggle("hidden", list.length > 0);
+}
+function openWatchMenu(videoId){
+  const v = VIDEOS.find(x => x.video_id === videoId);
+  if(!v) return;
+  const cur = WatchStore.get(videoId);
+  const back = document.createElement("div");
+  back.className = "sheet-back";
+  const opts = Object.entries(WATCH_STATES).map(([key, meta]) =>
+    '<button type="button" class="opt' + (cur === key ? " sel" : "") + '" data-state="' + key + '">'
+    + '<span class="material-symbols-outlined">' + meta.icon + '</span>' + meta.label + '</button>').join("")
+    + '<button type="button" class="opt' + (!cur ? " sel" : "") + '" data-state="">'
+    + '<span class="material-symbols-outlined">radio_button_unchecked</span>未設定に戻す</button>';
+  back.innerHTML = '<div class="sheet" role="dialog" aria-label="視聴状態の変更">'
+    + '<h3>' + esc(v.title) + '</h3><p class="sheet-sub">' + esc(v.channel_title) + '</p>'
+    + opts + '<button type="button" class="cancel">キャンセル</button></div>';
+  back.addEventListener("click", e => {
+    if(e.target === back || e.target.closest(".cancel")){ back.remove(); return; }
+    const btn = e.target.closest("button.opt");
+    if(!btn) return;
+    WatchStore.set(videoId, btn.dataset.state || null);
+    back.remove();
+  });
+  document.body.appendChild(back);
+}
+function wireWatch(){
+  document.getElementById("watch-list").addEventListener("click", e => {
+    const btn = e.target.closest("[data-watch-btn]");
+    if(btn) openWatchMenu(btn.dataset.watchBtn);
+  });
+  WatchStore.onChange(() => {
+    if(!document.getElementById("view-watch").classList.contains("hidden")) renderWatch();
+  });
+  document.getElementById("watch-export").addEventListener("click", () => {
+    const blob = new Blob([WatchStore.exportJSON()], {type:"application/json"});
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = "sakamichi-watch-status.json";
+    a.click();
+    setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+  });
+  const fileInput = document.getElementById("watch-import-file");
+  document.getElementById("watch-import").addEventListener("click", () => fileInput.click());
+  fileInput.addEventListener("change", async () => {
+    const note = document.getElementById("watch-io-note");
+    const file = fileInput.files[0];
+    fileInput.value = "";
+    if(!file) return;
+    const text = await file.text();
+    const result = WatchStore.importJSON(text);
+    if(!result){
+      note.textContent = "読み込めませんでした。ファイルの形式が正しくないため、既存の記録は変更していません。";
+    } else if(!result.saved){
+      note.textContent = "読み込んだ内容（" + result.total + "件中 " + result.changed + "件）を画面には反映しましたが、この端末に保存できませんでした。未保存のため、ページを閉じると失われます。";
+    } else {
+      note.textContent = "読み込みました（" + result.total + "件中 " + result.changed + "件を反映）。既存の記録は、更新時刻が新しい方を優先して統合しています。";
+    }
+  });
+}
+
+/* ---------- ルーター ---------- */
+const VIEWS = ["new", "all", "members", "member", "watch"];
+function route(){
+  const h = location.hash || "#/new";
+  let view = "new", param = null;
+  if(h.startsWith("#/all")) view = "all";
+  else if(h.startsWith("#/members")) view = "members";
+  else if(h.startsWith("#/member/")){ view = "member"; param = decodeURIComponent(h.slice("#/member/".length)); }
+  else if(h.startsWith("#/watch")) view = "watch";
+  VIEWS.forEach(v => document.getElementById("view-" + v).classList.toggle("hidden", v !== view));
+  const navKey = view === "member" ? "members" : view;
+  document.querySelectorAll("nav a[data-route]").forEach(a => a.classList.toggle("active", a.dataset.route === navKey));
+  if(view === "new") renderNew();
+  else if(view === "all") renderAll();
+  else if(view === "members") renderMembers();
+  else if(view === "member") renderMember(param);
+  else if(view === "watch") renderWatch();
+  window.scrollTo(0, 0);
+}
+function wireSegment(id, set){
+  const el = document.getElementById(id);
+  el.querySelectorAll("button").forEach(b => b.addEventListener("click", () => {
+    el.querySelectorAll("button").forEach(x => x.classList.remove("on"));
+    b.classList.add("on");
+    set(b.dataset.filter);
+  }));
+}
+function genOptions(sel){
+  const seen = new Map();
+  for(const m of MEMBERS){
+    const key = genKeyOf(m);
+    if(!seen.has(key)) seen.set(key, {key, label: FAM_SHORT[m.family] + " " + m.generation.label, sort: (m.generation.sort ?? 999)});
+  }
+  [...seen.values()].sort((a,b) => a.sort - b.sort).forEach(o => {
+    const el = document.createElement("option");
+    el.value = o.key; el.textContent = o.label;
+    sel.appendChild(el);
+  });
+}
+
+function cascadeFamily(prefix){
+  const fam = document.getElementById(prefix + "-family").value;
+  const genSel = document.getElementById(prefix + "-gen");
+  for(const opt of genSel.options){
+    if(!opt.value) continue;
+    const ok = !fam || opt.value.startsWith(fam + ":");
+    opt.hidden = !ok; opt.disabled = !ok;
+  }
+  if(genSel.value && fam && !genSel.value.startsWith(fam + ":")) genSel.value = "";
+  if(prefix === "af" || prefix === "wf"){
+    const memSel = document.getElementById(prefix + "-member");
+    for(const grp of memSel.querySelectorAll("optgroup")){
+      const ok = !fam || grp.dataset.family === fam;
+      grp.hidden = !ok; grp.disabled = !ok;
+    }
+    const sel = memSel.selectedOptions[0];
+    if(memSel.value && fam && sel && sel.parentElement.dataset.family !== fam) memSel.value = "";
+  }
+}
+
+async function init(){
+  try {
+    const [mj, vj] = await Promise.all([
+      // GitHub Pages は max-age=600 で配信するため、再検証を強制しないと
+      // 更新直後でもブラウザキャッシュの古いデータが表示される（2026-12-11）
+      fetch("data/members.json", { cache: "no-cache" }).then(r => r.json()),
+      fetch("data/videos.json", { cache: "no-cache" }).then(r => r.json()),
+    ]);
+    MEMBERS = mj.members; MEMBERS_META = mj.meta || {};
+    VIDEOS_META = vj.meta || {};
+    MEMBERS.forEach(m => memberByName[m.name] = m);
+    VIDEOS = vj.videos.map(enrich).sort((a,b) => b.pub - a.pub);
+    VIDEOS.forEach(v => v.members.forEach(n => {
+      const s = memberStats[n] || (memberStats[n] = {count:0, latest:null});
+      s.count++;
+      const d = v.published_at.slice(0,10);
+      if(!s.latest || d > s.latest) s.latest = d;
+    }));
+    const memSel = document.getElementById("af-member");
+    for(const fam of ["nogizaka", "keyaki_sakura", "keyaki_hinata"]){
+      const og = document.createElement("optgroup");
+      og.label = (MEMBERS_META.families || {})[fam] || fam;
+      og.dataset.family = fam;
+      MEMBERS.filter(m => m.family === fam).forEach(m => {
+        const el = document.createElement("option");
+        el.value = m.name; el.textContent = m.name + "（" + m.generation.label + "）";
+        og.appendChild(el);
+      });
+      memSel.appendChild(og);
+    }
+    const wfMemSel = document.getElementById("wf-member");
+    for(const grp of memSel.querySelectorAll("optgroup")) wfMemSel.appendChild(grp.cloneNode(true));
+    genOptions(document.getElementById("af-gen"));
+    genOptions(document.getElementById("mf-gen"));
+    genOptions(document.getElementById("wf-gen"));
+    wireSegment("seg-new", f => { newFilter = f; renderNew(); });
+    wireSegment("seg-all", f => { allFilter = f; renderAll(); });
+    wireSegment("seg-members", f => { memFilter = f; renderMembers(); });
+    wireSegment("seg-watch", f => { watchFilter = f; renderWatch(); });
+    wireSegment("seg-watch-state", f => { watchStateFilter = f; renderWatch(); });
+    ["wq", "wf-member", "wf-gen", "wf-sort"].forEach(id =>
+      document.getElementById(id).addEventListener("input", renderWatch));
+    document.getElementById("wf-family").addEventListener("input", () => { cascadeFamily("wf"); renderWatch(); });
+    wireWatch();
+    ["aq", "af-category", "af-member", "af-gen", "af-sort"].forEach(id =>
+      document.getElementById(id).addEventListener("input", renderAll));
+    ["mq", "mf-gen", "mf-sort"].forEach(id =>
+      document.getElementById(id).addEventListener("input", renderMembers));
+    document.getElementById("af-family").addEventListener("input", () => { cascadeFamily("af"); renderAll(); });
+    document.getElementById("mf-family").addEventListener("input", () => { cascadeFamily("mf"); renderMembers(); });
+    document.getElementById("loading").classList.add("hidden");
+    window.addEventListener("hashchange", route);
+    route();
+  } catch(e) {
+    document.getElementById("loading").textContent = "データの読み込みに失敗しました。";
+  }
+}
+init();
+</script>
+</body>
+</html>
