@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
 <title>坂道出演情報 | SakamichiAppearances</title>
 <meta name="description" content="乃木坂46・櫻坂46・日向坂46の現役・OG全201人のYouTube出演動画を毎日収集して掲載。卒業したメンバーの活動も、現役と並べて追いかけられます。">
 <link rel="canonical" href="https://nogi-info.github.io/SakamichiAppearances/">
@@ -662,6 +663,15 @@ const WatchStore = (() => {
     return empty();
   }
   function persist(){
+    /* 保存直前に保存領域を読み直し、他タブの変更と動画ごとに統合してから書く。
+       これにより、異なる動画への同時変更が互いを上書きしない。 */
+    const r = tryRead();
+    if(r.ok){
+      for(const [id, it] of Object.entries(r.data.items)){
+        const cur = data.items[id];
+        if(!cur || it.t > cur.t) data.items[id] = it;
+      }
+    }
     try {
       localStorage.setItem(KEY, JSON.stringify(data));
       unsaved = false;
@@ -802,13 +812,21 @@ function openWatchMenu(videoId){
     + '<span class="material-symbols-outlined">play_circle</span>YouTubeで開く</a>'
     + opts
     + '<button type="button" class="cancel">キャンセル</button></div>';
+  function close(){
+    document.removeEventListener("keydown", onKey);
+    back.remove();
+  }
+  function onKey(e){
+    if(e.key === "Escape") close();
+  }
+  document.addEventListener("keydown", onKey);
   back.addEventListener("click", e => {
-    if(e.target === back || e.target.closest(".cancel")){ back.remove(); return; }
-    if(e.target.closest("a")){ back.remove(); return; }
+    if(e.target === back || e.target.closest(".cancel")){ close(); return; }
+    if(e.target.closest("a")){ close(); return; }
     const btn = e.target.closest("button.opt");
     if(!btn) return;
     WatchStore.set(videoId, btn.dataset.state === cur ? null : btn.dataset.state);
-    back.remove();
+    close();
   });
   document.body.appendChild(back);
 }
