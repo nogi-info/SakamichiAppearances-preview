@@ -159,6 +159,8 @@ h3.sec{font-size:18px;font-weight:600;margin:26px 0 14px}
 .wrow .meta{margin-top:4px;font-size:12px;font-weight:500;color:var(--on-surface-variant);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .state-btn{flex:none;display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:8px 16px;border-radius:9999px;border:1px solid var(--outline-variant);background:var(--surface-container-lowest);font-family:inherit;font-size:13px;font-weight:600;color:var(--on-surface-variant);cursor:pointer}
 .state-btn .material-symbols-outlined{font-size:18px}
+.state-btn .st-label{display:none}
+@media (min-width:640px){ .state-btn .st-label{display:inline} }
 .state-btn.st-watched{background:#e3f2e4;border-color:#9ccc9f;color:#256b2e}
 .state-btn.st-later{background:#fff3d6;border-color:#ecc96a;color:#7a5b00}
 .state-btn.st-skip{background:var(--surface-container-high);border-color:var(--outline-variant);color:var(--on-surface-variant)}
@@ -173,13 +175,17 @@ h3.sec{font-size:18px;font-weight:600;margin:26px 0 14px}
 .sheet .opt{display:flex;align-items:center;gap:12px;width:100%;min-height:52px;padding:10px 14px;border:1px solid var(--outline-variant);border-radius:12px;background:var(--surface-container-lowest);font-family:inherit;font-size:15px;font-weight:500;color:var(--on-surface);cursor:pointer;margin-bottom:8px;text-align:left}
 .sheet .opt .material-symbols-outlined{font-size:22px}
 .sheet .opt.sel{border-color:var(--primary);background:var(--primary-fixed);font-weight:600}
+.sheet .sheet-meta{font-size:12px;font-weight:500;color:var(--on-surface-variant);margin:2px 0 12px}
+.sheet .mem{display:flex;align-items:center;gap:7px;margin:6px 0 2px;font-size:13px;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sheet .mem .dot{width:8px;height:8px;border-radius:9999px;flex:none}
+.sheet .mem a:hover{color:var(--primary);text-decoration:underline}
 .sheet .opt .opt-thumb{width:96px;height:54px;border-radius:8px;overflow:hidden;flex:none;background:var(--surface-container-highest);display:block}
 .sheet .opt .opt-thumb img{width:100%;height:100%;object-fit:contain;display:block}
 .sheet button.cancel{width:100%;min-height:48px;border:0;background:transparent;font-family:inherit;font-size:14px;font-weight:500;color:var(--on-surface-variant);cursor:pointer}
 @media (max-width:767px){
   .wrow{gap:12px;padding:10px}
   .wrow .th{width:112px;height:64px}
-  .state-btn{padding:8px 10px;font-size:12px}
+  .state-btn{padding:8px 10px}
   .segment button{padding:6px 14px}
 }
 
@@ -833,11 +839,17 @@ function openWatchMenu(videoId){
   back.className = "sheet-back";
   const opts = Object.entries(WATCH_STATES).map(([key, meta]) =>
     '<button type="button" class="opt' + (cur === key ? " sel" : "") + '" data-state="' + key + '">'
-    + '<span class="material-symbols-outlined">' + meta.icon + '</span>' + meta.label + '</button>').join("")
-    + '<button type="button" class="opt' + (!cur ? " sel" : "") + '" data-state="">'
-    + '<span class="material-symbols-outlined">radio_button_unchecked</span>未設定に戻す</button>';
-  back.innerHTML = '<div class="sheet" role="dialog" aria-label="視聴状態の変更">'
-    + '<h3>' + esc(v.title) + '</h3><p class="sheet-sub">' + esc(v.channel_title) + '</p>'
+    + '<span class="material-symbols-outlined">' + meta.icon + '</span>' + meta.label
+    + (cur === key ? '<span style="margin-left:auto;font-size:12px;color:var(--on-surface-variant)">もう一度タップで未設定に戻す</span>' : '')
+    + '</button>').join("");
+  const upcoming = v.broadcast_content === "upcoming";
+  const when = upcoming && v.scheduled_start_time ? new Date(v.scheduled_start_time) : null;
+  const pills = (v.category === "official" ? ' <span class="pill">公式</span>' : "")
+    + (upcoming ? ' <span class="pill solid">公開予約' + (when ? " " + hm(when) : "") + '</span>' : "");
+  back.innerHTML = '<div class="sheet" role="dialog" aria-label="動画の詳細">'
+    + '<h3>' + esc(v.title) + '</h3>' + pills + stateBadgeHTML(v)
+    + memberLinks(v)
+    + '<p class="sheet-meta">' + esc(v.channel_title) + ' ・ ' + ymd(v.pub) + " " + hm(v.pub).split(" ")[1] + ' ・ 再生 ' + fmtViews(v.views) + '</p>'
     + '<a class="opt" href="' + esc(v.url) + '" target="_blank" rel="noopener" style="text-decoration:none">'
     + '<span class="opt-thumb"><img src="' + v.src + '" alt="" onerror="this.onerror=null;this.src=\'' + v.fallback + '\'"></span>'
     + '<span class="material-symbols-outlined">play_circle</span>YouTubeで開く</a>'
@@ -845,10 +857,10 @@ function openWatchMenu(videoId){
     + '<button type="button" class="cancel">キャンセル</button></div>';
   back.addEventListener("click", e => {
     if(e.target === back || e.target.closest(".cancel")){ back.remove(); return; }
-    if(e.target.closest("a.opt")){ back.remove(); return; }
+    if(e.target.closest("a")){ back.remove(); return; }
     const btn = e.target.closest("button.opt");
     if(!btn) return;
-    WatchStore.set(videoId, btn.dataset.state || null);
+    WatchStore.set(videoId, btn.dataset.state === cur ? null : btn.dataset.state);
     back.remove();
   });
   document.body.appendChild(back);
