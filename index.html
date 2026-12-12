@@ -173,6 +173,8 @@ h3.sec{font-size:18px;font-weight:600;margin:26px 0 14px}
 .sheet .opt{display:flex;align-items:center;gap:12px;width:100%;min-height:52px;padding:10px 14px;border:1px solid var(--outline-variant);border-radius:12px;background:var(--surface-container-lowest);font-family:inherit;font-size:15px;font-weight:500;color:var(--on-surface);cursor:pointer;margin-bottom:8px;text-align:left}
 .sheet .opt .material-symbols-outlined{font-size:22px}
 .sheet .opt.sel{border-color:var(--primary);background:var(--primary-fixed);font-weight:600}
+.sheet .opt .opt-thumb{width:96px;height:54px;border-radius:8px;overflow:hidden;flex:none;background:var(--surface-container-highest);display:block}
+.sheet .opt .opt-thumb img{width:100%;height:100%;object-fit:contain;display:block}
 .sheet button.cancel{width:100%;min-height:48px;border:0;background:transparent;font-family:inherit;font-size:14px;font-weight:500;color:var(--on-surface-variant);cursor:pointer}
 @media (max-width:767px){
   .wrow{gap:12px;padding:10px}
@@ -836,8 +838,10 @@ function openWatchMenu(videoId){
     + '<span class="material-symbols-outlined">radio_button_unchecked</span>未設定に戻す</button>';
   back.innerHTML = '<div class="sheet" role="dialog" aria-label="視聴状態の変更">'
     + '<h3>' + esc(v.title) + '</h3><p class="sheet-sub">' + esc(v.channel_title) + '</p>'
+    + '<a class="opt" href="' + esc(v.url) + '" target="_blank" rel="noopener" style="text-decoration:none">'
+    + '<span class="opt-thumb"><img src="' + v.src + '" alt="" onerror="this.onerror=null;this.src=\'' + v.fallback + '\'"></span>'
+    + '<span class="material-symbols-outlined">play_circle</span>YouTubeで開く</a>'
     + opts
-    + '<a class="opt" href="' + esc(v.url) + '" target="_blank" rel="noopener" style="text-decoration:none"><span class="material-symbols-outlined">play_circle</span>YouTubeで開く</a>'
     + '<button type="button" class="cancel">キャンセル</button></div>';
   back.addEventListener("click", e => {
     if(e.target === back || e.target.closest(".cancel")){ back.remove(); return; }
