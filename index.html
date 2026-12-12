@@ -160,8 +160,8 @@ h3.sec{font-size:18px;font-weight:600;margin:26px 0 14px}
 .wrow .mem{display:flex;align-items:center;gap:7px;margin-top:6px;font-size:13px;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .wrow .mem .dot{width:8px;height:8px;border-radius:9999px;flex:none}
 .wrow .meta{margin-top:4px;font-size:12px;font-weight:500;color:var(--on-surface-variant);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.state-btn{flex:none;display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:8px 16px;border-radius:9999px;border:1px solid var(--outline-variant);background:var(--surface-container-lowest);font-family:inherit;font-size:13px;font-weight:600;color:var(--on-surface-variant);cursor:pointer}
-.state-btn .material-symbols-outlined{font-size:18px}
+.state-btn{flex:none;display:inline-flex;align-items:center;gap:4px;min-height:36px;padding:5px 12px;border-radius:9999px;border:1px solid var(--outline-variant);background:var(--surface-container-lowest);font-family:inherit;font-size:12px;font-weight:600;color:var(--on-surface-variant);cursor:pointer}
+.state-btn .material-symbols-outlined{font-size:16px}
 .state-btn .st-label{display:none}
 @media (min-width:640px){ .state-btn .st-label{display:inline} }
 .state-btn.st-watched{background:#e3f2e4;border-color:#9ccc9f;color:#256b2e}
@@ -171,8 +171,8 @@ h3.sec{font-size:18px;font-weight:600;margin:26px 0 14px}
 .state-badge.st-watched{background:#e3f2e4;color:#256b2e}
 .state-badge.st-later{background:#fff3d6;color:#7a5b00}
 .state-badge.st-skip{background:var(--surface-container-high);color:var(--on-surface-variant)}
-.sheet-back{position:fixed;inset:0;background:rgba(20,16,28,.45);z-index:90;display:flex;align-items:flex-end;justify-content:center}
-.sheet{background:var(--surface-container-lowest);width:100%;max-width:480px;border-radius:20px 20px 0 0;padding:20px 20px 28px;box-shadow:0 -8px 32px rgba(0,0,0,.25)}
+.sheet-back{position:fixed;inset:0;background:rgba(20,16,28,.45);z-index:90;display:flex;align-items:center;justify-content:center;padding:20px}
+.sheet{background:var(--surface-container-lowest);width:100%;max-width:480px;max-height:calc(100dvh - 40px);overflow-y:auto;border-radius:20px;padding:20px;box-shadow:0 16px 48px rgba(0,0,0,.3)}
 .sheet h3{font-size:15px;line-height:22px;font-weight:600;margin:0 0 4px;max-height:66px;overflow-y:auto;-webkit-overflow-scrolling:touch}
 .sheet .sheet-sub{font-size:12px;color:var(--on-surface-variant);margin-bottom:14px}
 .sheet .opt{display:flex;align-items:center;gap:12px;width:100%;min-height:52px;padding:10px 14px;border:1px solid var(--outline-variant);border-radius:12px;background:var(--surface-container-lowest);font-family:inherit;font-size:15px;font-weight:500;color:var(--on-surface);cursor:pointer;margin-bottom:8px;text-align:left}
@@ -188,7 +188,7 @@ h3.sec{font-size:18px;font-weight:600;margin:26px 0 14px}
 @media (max-width:767px){
   .wrow{gap:12px;padding:10px}
   .wrow .th{width:112px;height:64px}
-  .state-btn{padding:8px 10px}
+  .state-btn{padding:5px 9px}
   .segment button{padding:6px 14px}
 }
 
@@ -748,6 +748,7 @@ const WatchStore = (() => {
 let allStateFilter = "all";
 function stateBtnHTML(v){
   const s = WatchStore.get(v.video_id);
+  if(s === "watched" || s === "skip") return "";
   const on = s === "later";
   return '<button type="button" class="state-btn' + (on ? " st-later" : "") + '" data-watch-quick="' + esc(v.video_id) + '" aria-pressed="' + on + '" aria-label="あとで見る' + (on ? "を解除" : "に追加") + '">'
     + '<span class="material-symbols-outlined">schedule</span><span class="st-label">あとで見る</span></button>';
