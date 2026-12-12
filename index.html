@@ -74,7 +74,7 @@ section.day{padding:28px 0 12px}
 .day-head .count{font-size:13px;line-height:18px;font-weight:500;color:var(--primary);background:var(--primary-fixed);padding:2px 8px;border-radius:9999px}
 .gallery{display:flex;flex-wrap:wrap;gap:24px;align-items:flex-start}
 .gallery::after{content:"";flex-grow:100000;flex-basis:0;height:0}
-.card{flex-grow:calc(var(--arr)*100);flex-basis:calc(var(--arr)*var(--rowh));min-width:0;background:var(--surface-container-lowest);border-radius:12px;overflow:hidden;box-shadow:0 1px 3px rgba(27,28,25,.07);transition:box-shadow .3s;display:block}
+.card{cursor:pointer;-webkit-tap-highlight-color:transparent;flex-grow:calc(var(--arr)*100);flex-basis:calc(var(--arr)*var(--rowh));min-width:0;background:var(--surface-container-lowest);border-radius:12px;overflow:hidden;box-shadow:0 1px 3px rgba(27,28,25,.07);transition:box-shadow .3s;display:block}
 .card:hover{box-shadow:0 16px 32px -12px rgba(27,28,25,.28)}
 .thumb{position:relative;aspect-ratio:var(--arstr);overflow:hidden;background:var(--surface-container-highest)}
 .thumb img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .5s}
@@ -148,6 +148,9 @@ h3.sec{font-size:18px;font-weight:600;margin:26px 0 14px}
 .watch-tools{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 4px}
 .watch-tools button{font-family:inherit;font-size:13px;font-weight:500;padding:8px 16px;border:1px solid var(--outline-variant);border-radius:9999px;background:var(--surface-container-lowest);color:var(--on-surface);cursor:pointer}
 .watch-tools button:hover{border-color:var(--primary);color:var(--primary)}
+.vrow{cursor:pointer;-webkit-tap-highlight-color:transparent}
+.card .state-btn{position:absolute;right:12px;bottom:12px;z-index:3;background:rgba(255,255,255,.92);backdrop-filter:blur(6px);box-shadow:0 1px 4px rgba(0,0,0,.18)}
+.card .state-btn.st-later{background:#fff3d6}
 .wrow{display:flex;gap:16px;cursor:pointer;-webkit-tap-highlight-color:transparent;background:var(--surface-container-lowest);border-radius:12px;overflow:hidden;box-shadow:0 1px 3px rgba(27,28,25,.07);padding:12px;align-items:center}
 .wrow .th{width:156px;height:88px;border-radius:8px;overflow:hidden;flex:none;background:var(--surface-container-highest);display:block}
 .wrow .th img{width:100%;height:100%;object-fit:contain;display:block}
@@ -234,7 +237,6 @@ footer.site{margin-top:56px;background:var(--surface-container-low)}
         <a href="#/new" data-route="new">新着動画</a>
         <a href="#/all" data-route="all">全動画</a>
         <a href="#/members" data-route="members">メンバー</a>
-        <a href="#/watch" data-route="watch">視聴状況</a>
       </nav>
     </div>
   </div>
@@ -242,7 +244,6 @@ footer.site{margin-top:56px;background:var(--surface-container-low)}
     <a href="#/new" data-route="new">新着動画</a>
     <a href="#/all" data-route="all">全動画</a>
     <a href="#/members" data-route="members">メンバー</a>
-    <a href="#/watch" data-route="watch">視聴状況</a>
   </nav>
 </header>
 
@@ -297,9 +298,25 @@ footer.site{margin-top:56px;background:var(--surface-container-low)}
         <option value="views">再生数順</option>
       </select>
     </div>
+    <div class="seg-scroll"><div class="segment" id="seg-all-state" role="tablist" aria-label="視聴状態フィルター">
+      <button type="button" data-filter="all" class="on">状態：すべて</button>
+      <button type="button" data-filter="unset">未設定</button>
+      <button type="button" data-filter="watched">視聴済み</button>
+      <button type="button" data-filter="later">あとで見る</button>
+      <button type="button" data-filter="skip">視聴予定なし</button>
+    </div></div>
+    <p class="watch-alert hidden" id="watch-storage-alert" role="alert"></p>
+    <div class="watch-summary" id="watch-summary"></div>
     <p class="count-line" id="all-count"></p>
     <div class="vlist" id="all-list"></div>
     <p class="empty hidden" id="all-empty">条件に合う動画がありません。</p>
+    <div class="watch-tools">
+      <button type="button" id="watch-export">視聴状況を書き出す（JSON）</button>
+      <button type="button" id="watch-import">視聴状況を読み込む（JSON）</button>
+      <input type="file" id="watch-import-file" accept="application/json,.json" class="hidden">
+    </div>
+    <p class="view-note">視聴状態はこの端末のブラウザ内に保存されます。カードをタップすると詳細と状態選択が開き、時計ボタンで「あとで見る」を切り替えられます。</p>
+    <p class="view-note" id="watch-io-note"></p>
   </section>
 
   <!-- メンバー -->
@@ -333,52 +350,6 @@ footer.site{margin-top:56px;background:var(--surface-container-low)}
     <p class="empty hidden" id="members-empty">条件に合うメンバーがいません。</p>
   </section>
 
-  <!-- 視聴状況 -->
-  <section id="view-watch" class="hidden">
-    <h2 class="view-title">視聴状況</h2>
-    <p class="view-sub">各動画に「視聴済み」「あとで見る」「視聴予定なし」を設定して管理できます。</p>
-    <p class="view-note">状態はこの端末のブラウザ内に保存されます。ブラウザのデータを消去すると失われるため、大切な記録は下の「書き出し」で保存してください。</p>
-    <p class="watch-alert hidden" id="watch-storage-alert" role="alert"></p>
-    <div class="watch-summary" id="watch-summary"></div>
-    <div class="toolbar">
-      <input id="wq" type="search" placeholder="タイトル・チャンネル名・メンバー名で検索">
-    </div>
-    <div class="seg-scroll"><div class="segment" id="seg-watch-state" role="tablist" aria-label="視聴状態フィルター">
-      <button type="button" data-filter="all" class="on">すべて</button>
-      <button type="button" data-filter="unset">未設定</button>
-      <button type="button" data-filter="watched">視聴済み</button>
-      <button type="button" data-filter="later">あとで見る</button>
-      <button type="button" data-filter="skip">視聴予定なし</button>
-    </div></div>
-    <div class="toolbar">
-      <div class="segment" id="seg-watch" role="tablist" aria-label="メンバー区分フィルター">
-        <button type="button" data-filter="all" class="on">すべて</button>
-        <button type="button" data-filter="active">現役</button>
-        <button type="button" data-filter="og">OG</button>
-      </div>
-      <select id="wf-family">
-        <option value="">グループ：すべて</option>
-        <option value="nogizaka">乃木坂46系</option>
-        <option value="keyaki_sakura">欅坂46・櫻坂46系</option>
-        <option value="keyaki_hinata">けやき坂46・日向坂46系</option>
-      </select>
-      <select id="wf-member"><option value="">メンバー：すべて</option></select>
-      <select id="wf-gen"><option value="">期：すべて</option></select>
-      <select id="wf-sort">
-        <option value="new">新着順</option>
-        <option value="views">再生数順</option>
-      </select>
-    </div>
-    <p class="count-line" id="watch-count"></p>
-    <div class="vlist" id="watch-list"></div>
-    <p class="empty hidden" id="watch-empty">条件に合う動画がありません。</p>
-    <div class="watch-tools">
-      <button type="button" id="watch-export">視聴状況を書き出す（JSON）</button>
-      <button type="button" id="watch-import">視聴状況を読み込む（JSON）</button>
-      <input type="file" id="watch-import-file" accept="application/json,.json" class="hidden">
-    </div>
-    <p class="view-note" id="watch-io-note"></p>
-  </section>
 
   <!-- メンバー詳細 -->
   <section id="view-member" class="hidden">
@@ -498,7 +469,7 @@ function cardHTML(v, now){
   const badge = upcoming ? '<span class="badge-upcoming">公開予約 ' + hm(when) + '</span>' : "";
   const official = v.category === "official" ? '<span class="badge-official">公式</span>' : "";
   const arr = (v.arw/v.arh).toFixed(4);
-  return '<a class="card' + (v.vertical ? " portrait" : "") + '" style="--arr:' + arr + ';--arstr:' + v.arw + '/' + v.arh + '" href="' + esc(v.url) + '" target="_blank" rel="noopener">'
+  return '<article class="card' + (v.vertical ? " portrait" : "") + '" data-watch-card="' + esc(v.video_id) + '" style="--arr:' + arr + ';--arstr:' + v.arw + '/' + v.arh + '">'
     + '<div class="thumb"><img src="' + v.src + '" alt="" loading="lazy" onerror="this.onerror=null;this.src=\'' + v.fallback + '\'">'
     + '<span class="chip"><span class="dot" style="background:' + dotColor + '"></span>' + relTime(v.pub, now) + '</span>'
     + badge
@@ -506,11 +477,12 @@ function cardHTML(v, now){
     + '<div class="ov-title">' + esc(v.title) + '</div>'
     + '<div class="ov-meta"><span class="ov-members"><span class="dot" style="background:' + dotColor + '"></span>' + esc(ml.text) + '</span>'
     + '<span class="ov-when">' + hm(v.pub) + ' ・ ' + fmtViews(v.views) + '</span></div></div>'
+    + stateBtnHTML(v)
     + '</div>'
-    + '<div class="mtext"><div class="t">' + esc(v.title) + '</div>'
+    + '<div class="mtext"><div class="t">' + esc(v.title) + '</div>' + stateBadgeHTML(v)
     + '<div class="mrow"><span class="dot" style="background:' + dotColor + '"></span>' + esc(ml.text) + '</div>'
     + '<div class="meta">' + esc(v.channel_title) + ' ・ ' + relTime(v.pub, now) + ' ・ ' + fmtViews(v.views) + '</div></div>'
-    + '</a>';
+    + '</article>';
 }
 function renderNew(){
   const now = new Date();
@@ -548,12 +520,12 @@ function vrowHTML(v){
   const when = upcoming && v.scheduled_start_time ? new Date(v.scheduled_start_time) : null;
   const pills = (v.category === "official" ? ' <span class="pill">公式</span>' : "")
     + (upcoming ? ' <span class="pill solid">公開予約' + (when ? " " + hm(when) : "") + '</span>' : "");
-  return '<article class="vrow">'
-    + '<a class="th" href="' + esc(v.url) + '" target="_blank" rel="noopener"><img src="' + v.src + '" alt="" loading="lazy" onerror="this.onerror=null;this.src=\'' + v.fallback + '\'"></a>'
-    + '<div class="info"><a class="t" href="' + esc(v.url) + '" target="_blank" rel="noopener">' + esc(v.title) + '</a>' + pills
+  return '<article class="vrow" data-watch-card="' + esc(v.video_id) + '">'
+    + '<span class="th"><img src="' + v.src + '" alt="" loading="lazy" onerror="this.onerror=null;this.src=\'' + v.fallback + '\'"></span>'
+    + '<div class="info"><span class="t">' + esc(v.title) + '</span>' + pills + stateBadgeHTML(v)
     + memberLinks(v)
     + '<div class="meta">' + esc(v.channel_title) + ' ・ ' + ymd(v.pub) + " " + hm(v.pub).split(" ")[1] + ' ・ 再生 ' + fmtViews(v.views) + ' ・ 高評価 ' + (v.likes == null ? "―" : v.likes.toLocaleString("ja-JP")) + '</div>'
-    + '</div></article>';
+    + '</div>' + stateBtnHTML(v) + '</article>';
 }
 function renderAll(){
   const q = document.getElementById("aq").value.trim();
@@ -562,8 +534,11 @@ function renderAll(){
   const mem = document.getElementById("af-member").value;
   const gen = document.getElementById("af-gen").value;
   const sort = document.getElementById("af-sort").value;
+  renderWatchSummary();
   let list = VIDEOS.filter(v =>
     (allFilter === "all" || (allFilter === "active" ? v.hasActive : v.hasOG)) &&
+    (allStateFilter === "all"
+      || (allStateFilter === "unset" ? !WatchStore.get(v.video_id) : WatchStore.get(v.video_id) === allStateFilter)) &&
     (!q || v.title.includes(q) || (v.channel_title || "").includes(q) || v.members.some(n => n.includes(q))) &&
     (!cat || v.category === cat) &&
     (!fam || v.members.some(n => { const m = memberByName[n]; return m && m.family === fam; })) &&
@@ -605,7 +580,9 @@ function renderMembers(){
   }).join("");
   document.getElementById("members-empty").classList.toggle("hidden", list.length > 0);
 }
+let currentMember = null;
 function renderMember(name){
+  currentMember = name;
   const m = memberByName[name];
   const root = document.getElementById("member-detail");
   if(!m){ root.innerHTML = '<p class="empty">メンバーが見つかりません。</p>'; return; }
@@ -767,9 +744,8 @@ const WatchStore = (() => {
   };
 })();
 
-/* ---------- 視聴状況ページ ---------- */
-let watchFilter = "all";
-let watchStateFilter = "all";
+/* ---------- 視聴状況（全ページ共通） ---------- */
+let allStateFilter = "all";
 function stateBtnHTML(v){
   const s = WatchStore.get(v.video_id);
   const on = s === "later";
@@ -781,24 +757,7 @@ function stateBadgeHTML(v){
   if(!s) return "";
   return '<span class="state-badge st-' + s + '">' + WATCH_STATES[s].label + '</span>';
 }
-function wrowHTML(v){
-  const upcoming = v.broadcast_content === "upcoming";
-  const when = upcoming && v.scheduled_start_time ? new Date(v.scheduled_start_time) : null;
-  const pills = (v.category === "official" ? ' <span class="pill">公式</span>' : "")
-    + (upcoming ? ' <span class="pill solid">公開予約' + (when ? " " + hm(when) : "") + '</span>' : "");
-  return '<article class="wrow" data-watch-card="' + esc(v.video_id) + '">'
-    + '<span class="th"><img src="' + v.src + '" alt="" loading="lazy" onerror="this.onerror=null;this.src=\'' + v.fallback + '\'"></span>'
-    + '<div class="info"><span class="t">' + esc(v.title) + '</span>' + pills + stateBadgeHTML(v)
-    + memberLinks(v)
-    + '<div class="meta">' + esc(v.channel_title) + ' ・ ' + ymd(v.pub) + " " + hm(v.pub).split(" ")[1] + ' ・ 再生 ' + fmtViews(v.views) + '</div>'
-    + '</div>' + stateBtnHTML(v) + '</article>';
-}
-function renderWatch(){
-  const q = document.getElementById("wq").value.trim();
-  const fam = document.getElementById("wf-family").value;
-  const mem = document.getElementById("wf-member").value;
-  const gen = document.getElementById("wf-gen").value;
-  const sort = document.getElementById("wf-sort").value;
+function renderWatchSummary(){
   const st = WatchStore.status();
   const alert = document.getElementById("watch-storage-alert");
   const msgs = [];
@@ -817,19 +776,6 @@ function renderWatch(){
     + '<span class="ws">視聴済み <b>' + counts.watched + '</b></span>'
     + '<span class="ws">あとで見る <b>' + counts.later + '</b></span>'
     + '<span class="ws">視聴予定なし <b>' + counts.skip + '</b></span>';
-  let list = VIDEOS.filter(v =>
-    (watchFilter === "all" || (watchFilter === "active" ? v.hasActive : v.hasOG)) &&
-    (watchStateFilter === "all"
-      || (watchStateFilter === "unset" ? !WatchStore.get(v.video_id) : WatchStore.get(v.video_id) === watchStateFilter)) &&
-    (!q || v.title.includes(q) || (v.channel_title || "").includes(q) || v.members.some(n => n.includes(q))) &&
-    (!fam || v.members.some(n => { const m = memberByName[n]; return m && m.family === fam; })) &&
-    (!mem || v.members.includes(mem)) &&
-    (!gen || v.members.some(n => { const m = memberByName[n]; return m && genKeyOf(m) === gen; }))
-  );
-  list.sort((a,b) => sort === "views" ? (b.views ?? -1) - (a.views ?? -1) : b.pub - a.pub);
-  document.getElementById("watch-count").innerHTML = "<b>" + list.length + "</b> 件の動画";
-  document.getElementById("watch-list").innerHTML = list.map(wrowHTML).join("");
-  document.getElementById("watch-empty").classList.toggle("hidden", list.length > 0);
 }
 function openWatchMenu(videoId){
   const v = VIDEOS.find(x => x.video_id === videoId);
@@ -866,7 +812,7 @@ function openWatchMenu(videoId){
   document.body.appendChild(back);
 }
 function wireWatch(){
-  document.getElementById("watch-list").addEventListener("click", e => {
+  document.addEventListener("click", e => {
     const quick = e.target.closest("[data-watch-quick]");
     if(quick){
       const id = quick.dataset.watchQuick;
@@ -878,7 +824,11 @@ function wireWatch(){
     if(card) openWatchMenu(card.dataset.watchCard);
   });
   WatchStore.onChange(() => {
-    if(!document.getElementById("view-watch").classList.contains("hidden")) renderWatch();
+    const y = window.scrollY;
+    if(!document.getElementById("view-all").classList.contains("hidden")) renderAll();
+    else if(!document.getElementById("view-new").classList.contains("hidden")) renderNew();
+    else if(!document.getElementById("view-member").classList.contains("hidden") && currentMember) renderMember(currentMember);
+    window.scrollTo(0, y);
   });
   document.getElementById("watch-export").addEventListener("click", () => {
     const blob = new Blob([WatchStore.exportJSON()], {type:"application/json"});
@@ -908,14 +858,13 @@ function wireWatch(){
 }
 
 /* ---------- ルーター ---------- */
-const VIEWS = ["new", "all", "members", "member", "watch"];
+const VIEWS = ["new", "all", "members", "member"];
 function route(){
   const h = location.hash || "#/new";
   let view = "new", param = null;
   if(h.startsWith("#/all")) view = "all";
   else if(h.startsWith("#/members")) view = "members";
   else if(h.startsWith("#/member/")){ view = "member"; param = decodeURIComponent(h.slice("#/member/".length)); }
-  else if(h.startsWith("#/watch")) view = "watch";
   VIEWS.forEach(v => document.getElementById("view-" + v).classList.toggle("hidden", v !== view));
   const navKey = view === "member" ? "members" : view;
   document.querySelectorAll("nav a[data-route]").forEach(a => a.classList.toggle("active", a.dataset.route === navKey));
@@ -923,7 +872,6 @@ function route(){
   else if(view === "all") renderAll();
   else if(view === "members") renderMembers();
   else if(view === "member") renderMember(param);
-  else if(view === "watch") renderWatch();
   window.scrollTo(0, 0);
 }
 function wireSegment(id, set){
@@ -997,19 +945,12 @@ async function init(){
       });
       memSel.appendChild(og);
     }
-    const wfMemSel = document.getElementById("wf-member");
-    for(const grp of memSel.querySelectorAll("optgroup")) wfMemSel.appendChild(grp.cloneNode(true));
     genOptions(document.getElementById("af-gen"));
     genOptions(document.getElementById("mf-gen"));
-    genOptions(document.getElementById("wf-gen"));
     wireSegment("seg-new", f => { newFilter = f; renderNew(); });
     wireSegment("seg-all", f => { allFilter = f; renderAll(); });
     wireSegment("seg-members", f => { memFilter = f; renderMembers(); });
-    wireSegment("seg-watch", f => { watchFilter = f; renderWatch(); });
-    wireSegment("seg-watch-state", f => { watchStateFilter = f; renderWatch(); });
-    ["wq", "wf-member", "wf-gen", "wf-sort"].forEach(id =>
-      document.getElementById(id).addEventListener("input", renderWatch));
-    document.getElementById("wf-family").addEventListener("input", () => { cascadeFamily("wf"); renderWatch(); });
+    wireSegment("seg-all-state", f => { allStateFilter = f; renderAll(); });
     wireWatch();
     ["aq", "af-category", "af-member", "af-gen", "af-sort"].forEach(id =>
       document.getElementById(id).addEventListener("input", renderAll));
